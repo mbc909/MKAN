@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>MKAN</AssemblyName>
+    <RootNamespace>MKAN</RootNamespace>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Product>MKAN - Özel KSP Mod Yöneticisi</Product>
+    <Authors>mbc909</Authors>
+    <Description>MKAN: Arkadaş grubu ve özel modlar için koyu temalı CKAN tarzı KSP mod yöneticisi.</Description>
+  </PropertyGroup>
+</Project>

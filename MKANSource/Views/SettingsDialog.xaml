@@ -1,0 +1,69 @@
+<Window x:Class="MKAN.Views.SettingsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MKAN Ayarları"
+        Width="560"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{StaticResource BgRootBrush}">
+    <Border Margin="18"
+            Background="{StaticResource BgSurfaceBrush}"
+            BorderBrush="{StaticResource BorderBrush}"
+            BorderThickness="1"
+            CornerRadius="12"
+            Padding="20">
+        <StackPanel>
+            <TextBlock Text="MKAN Ayarları" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,14"/>
+
+            <TextBlock Text="GitHub Katalog URL'si (veya Yerel catalog.json Yolu)"
+                       Foreground="{StaticResource TextSecondaryBrush}"
+                       FontSize="12"
+                       Margin="0,0,0,6"/>
+            <Grid Margin="0,0,0,14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="CatalogUrlBox" Grid.Column="0" Style="{StaticResource DarkTextBoxStyle}"/>
+                <Button Grid.Column="1"
+                        Content="Dosya Seç"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Margin="8,0,0,0"
+                        Click="BrowseCatalog_Click"/>
+            </Grid>
+
+            <TextBlock Text="Kerbal Space Program Kurulum Klasörü"
+                       Foreground="{StaticResource TextSecondaryBrush}"
+                       FontSize="12"
+                       Margin="0,0,0,6"/>
+            <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="KspPathBox" Grid.Column="0" Style="{StaticResource DarkTextBoxStyle}"/>
+                <Button Grid.Column="1"
+                        Content="Klasör Seç"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Margin="8,0,0,0"
+                        Click="BrowseKsp_Click"/>
+            </Grid>
+
+            <CheckBox x:Name="StartupCheckBox"
+                      Content="MKAN açılışında mod güncellemelerini otomatik kontrol et"
+                      Margin="0,0,0,18"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="İptal"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Margin="0,0,8,0"
+                        Click="Cancel_Click"/>
+                <Button Content="Kaydet"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        IsDefault="True"
+                        Click="Save_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

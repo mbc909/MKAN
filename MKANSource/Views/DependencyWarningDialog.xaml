@@ -1,0 +1,81 @@
+<Window x:Class="MKAN.Views.DependencyWarningDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MKAN — CKAN Önkoşul ve Çakışma Uyarısı"
+        Width="560"
+        SizeToContent="Height"
+        MaxHeight="620"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{StaticResource BgRootBrush}">
+    <Border Margin="18"
+            Background="{StaticResource BgSurfaceBrush}"
+            BorderBrush="{StaticResource BorderBrush}"
+            BorderThickness="1"
+            CornerRadius="12"
+            Padding="20">
+        <StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <Border Background="#3B2506" BorderBrush="#F59E0B" BorderThickness="1" CornerRadius="8" Padding="8,4" Margin="0,0,10,0">
+                    <TextBlock Text="UYARI" Foreground="#FBBF24" FontWeight="Bold" FontSize="11"/>
+                </Border>
+                <TextBlock Text="Önce CKAN'dan Kurulması Gereken Modlar Var"
+                           FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <TextBlock Text="Seçtiğin modların sorunsuz çalışması için aşağıdaki önkoşulların KSP kurulumunda bulunması gerekir:"
+                       Foreground="{StaticResource TextSecondaryBrush}"
+                       TextWrapping="Wrap"
+                       Margin="0,0,0,12"/>
+
+            <Border Background="{StaticResource BgRootBrush}"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="12"
+                    Margin="0,0,0,12">
+                <ScrollViewer MaxHeight="240" VerticalScrollBarVisibility="Auto">
+                    <TextBlock x:Name="DetailsTextBlock"
+                               TextWrapping="Wrap"
+                               FontFamily="Consolas, Segoe UI"
+                               FontSize="12.5"
+                               LineHeight="20"
+                               Foreground="{StaticResource TextPrimaryBrush}"/>
+                </ScrollViewer>
+            </Border>
+
+            <TextBlock x:Name="ConflictNoteTextBlock"
+                       Visibility="Collapsed"
+                       Foreground="#FCA5A5"
+                       TextWrapping="Wrap"
+                       Margin="0,0,0,14"/>
+
+            <Grid Margin="0,6,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Button x:Name="OpenCkanButton"
+                        Grid.Column="0"
+                        Content="CKAN'ı Aç"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Click="OpenCkan_Click"/>
+
+                <Button Grid.Column="2"
+                        Content="Yine de Kur"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Margin="0,0,8,0"
+                        Click="ContinueAnyway_Click"/>
+
+                <Button Grid.Column="3"
+                        Content="İptal (Önce CKAN'dan Kuracağım)"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        IsDefault="True"
+                        Click="Cancel_Click"/>
+            </Grid>
+        </StackPanel>
+    </Border>
+</Window>
