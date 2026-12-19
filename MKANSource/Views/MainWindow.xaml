@@ -574,7 +574,7 @@
                 <ProgressBar Grid.Column="1"
                              Minimum="0"
                              Maximum="100"
-                             Value="{Binding ProgressPercent}"
+                             Value="{Binding ProgressPercent, Mode=OneWay}"
                              VerticalAlignment="Center"
                              Margin="14,0,0,0"/>
             </Grid>
