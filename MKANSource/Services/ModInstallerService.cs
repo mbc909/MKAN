@@ -39,7 +39,7 @@ public sealed class ModInstallerService
 
         try
         {
-            string json = File.ReadAllText(path);
+            string json = File.ReadAllText(path).TrimStart('\uFEFF');
             return JsonSerializer.Deserialize<InstalledManifest>(json, JsonOptions) ?? new InstalledManifest();
         }
         catch

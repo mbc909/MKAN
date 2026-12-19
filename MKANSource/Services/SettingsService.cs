@@ -54,7 +54,7 @@ public static class SettingsService
     {
         try
         {
-            string json = File.ReadAllText(path);
+            string json = File.ReadAllText(path).TrimStart('\uFEFF');
             MkanSettings? loaded = JsonSerializer.Deserialize<MkanSettings>(json, JsonOptions);
             if (loaded is null) return;
 

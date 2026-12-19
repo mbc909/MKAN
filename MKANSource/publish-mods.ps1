@@ -204,15 +204,17 @@ $catalog = [ordered]@{
     )
 }
 
+$utf8NoBom = New-Object System.Text.UTF8Encoding $false
+
 $catalogPath = Join-Path $OutputDir "catalog.json"
-$catalog | ConvertTo-Json -Depth 10 | Set-Content -Path $catalogPath -Encoding UTF8
+[System.IO.File]::WriteAllText($catalogPath, ($catalog | ConvertTo-Json -Depth 10), $utf8NoBom)
 
 $configPath = Join-Path $OutputDir "mkan.config.json"
 $mkanConfig = [ordered]@{
     catalogUrl = if ($LocalTest) { $catalogPath } else { "https://raw.githubusercontent.com/$GitHubOwner/$GitHubRepo/main/catalog.json" }
     checkUpdatesOnStartup = $true
 }
-$mkanConfig | ConvertTo-Json -Depth 4 | Set-Content -Path $configPath -Encoding UTF8
+[System.IO.File]::WriteAllText($configPath, ($mkanConfig | ConvertTo-Json -Depth 4), $utf8NoBom)
 
 Write-Host "Hazır!" -ForegroundColor Green
 Write-Host "  Katalog: $catalogPath"

@@ -33,7 +33,7 @@ public sealed class CatalogService
 
             using HttpResponseMessage resp = await _http.SendAsync(req, ct);
             resp.EnsureSuccessStatusCode();
-            string json = await resp.Content.ReadAsStringAsync(ct);
+            string json = (await resp.Content.ReadAsStringAsync(ct)).TrimStart('\uFEFF');
 
             CatalogRoot catalog = JsonSerializer.Deserialize<CatalogRoot>(json, JsonOptions)
                 ?? throw new InvalidDataException("Katalog JSON ayrıştırılamadı.");
@@ -49,7 +49,7 @@ public sealed class CatalogService
         if (!File.Exists(localPath))
             throw new FileNotFoundException("Katalog dosyası bulunamadı: " + localPath);
 
-        string localJson = await File.ReadAllTextAsync(localPath, ct);
+        string localJson = (await File.ReadAllTextAsync(localPath, ct)).TrimStart('\uFEFF');
         CatalogRoot localCatalog = JsonSerializer.Deserialize<CatalogRoot>(localJson, JsonOptions)
             ?? throw new InvalidDataException("Yerel katalog JSON ayrıştırılamadı.");
 
