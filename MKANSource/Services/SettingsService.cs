@@ -34,6 +34,12 @@ public static class SettingsService
             TryMergeFromFile(UserSettingsPath, settings);
         }
 
+        if (settings.CatalogUrl.Contains("HebeleHubele909/MKAN", StringComparison.OrdinalIgnoreCase))
+        {
+            settings.CatalogUrl = "https://raw.githubusercontent.com/mbc909/MKAN/main/catalog.json";
+            Save(settings);
+        }
+
         return settings;
     }
 

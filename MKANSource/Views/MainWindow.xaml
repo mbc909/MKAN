@@ -249,7 +249,7 @@
                 </StackPanel>
 
                 <Button Grid.Column="2"
-                        Content="Arkadaş Paketi (Tümünü Seç)"
+                        Content="Tüm Modları Seç"
                         Style="{StaticResource SuccessButtonStyle}"
                         Padding="12,6"
                         Margin="0,0,10,0"

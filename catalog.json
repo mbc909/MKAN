@@ -1,6 +1,6 @@
 ﻿{
     "catalogVersion":  1,
-    "name":  "MKAN — Kozmos \u0026 Arkadaşlar Mod Deposu",
+    "name":  "MKAN — Kozmos Mod Deposu",
     "updatedAt":  "2026-12-19T16:39:38Z",
     "appVersion":  "1.0.0",
     "appDownloadUrl":  "https://github.com/mbc909/MKAN/releases/download/v1.0.0/MKAN.exe",
@@ -116,7 +116,7 @@
                      "version":  "1.0.0",
                      "kspVersion":  "1.12.5",
                      "summary":  "Ajans (Agency) sistemi ve senkron iyileştirmeleri eklenmiş özel LunaMultiplayer istemcisi.",
-                     "description":  "Sunucu ve arkadaş grubu uyumu için güncellenmiş özel LunaMultiplayer sürümü. Resmi LMP\u0027den farklı olarak Agency senkronizasyonu ve uyumluluk iyileştirmeleri içerir.",
+                     "description":  "Çok oyunculu sunucu uyumu için güncellenmiş özel LunaMultiplayer sürümü. Resmi LMP\u0027den farklı olarak Agency senkronizasyonu ve uyumluluk iyileştirmeleri içerir.",
                      "changelog":  "v1.0.0: MKAN paketi oluşturuldu.",
                      "downloadUrl":  "https://github.com/mbc909/MKAN/releases/download/v1.0.0/luna-multiplayer-kozmos-1.0.0.zip",
                      "sha256":  "6494327910cde0bdb93e1f796892b94b928861a0fec85689bfe3bc2bb7ed033f",

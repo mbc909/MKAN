@@ -12,6 +12,6 @@
     <FileVersion>1.0.0.0</FileVersion>
     <Product>MKAN - Özel KSP Mod Yöneticisi</Product>
     <Authors>mbc909</Authors>
-    <Description>MKAN: Arkadaş grubu ve özel modlar için koyu temalı CKAN tarzı KSP mod yöneticisi.</Description>
+    <Description>MKAN: Özel KSP modları için koyu temalı CKAN tarzı KSP mod yöneticisi.</Description>
   </PropertyGroup>
 </Project>

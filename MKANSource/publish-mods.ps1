@@ -86,7 +86,7 @@ $appDownloadUrl = if ($LocalTest) {
 
 $catalog = [ordered]@{
     catalogVersion = 1
-    name = "MKAN — Kozmos & Arkadaşlar Mod Deposu"
+    name = "MKAN — Kozmos Mod Deposu"
     updatedAt = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
     appVersion = $AppVersion
     appDownloadUrl = $appDownloadUrl
@@ -170,7 +170,7 @@ $catalog = [ordered]@{
             version = $LmpVersion
             kspVersion = "1.12.5"
             summary = "Ajans (Agency) sistemi ve senkron iyileştirmeleri eklenmiş özel LunaMultiplayer istemcisi."
-            description = "Sunucu ve arkadaş grubu uyumu için güncellenmiş özel LunaMultiplayer sürümü. Resmi LMP'den farklı olarak Agency senkronizasyonu ve uyumluluk iyileştirmeleri içerir."
+            description = "Çok oyunculu sunucu uyumu için güncellenmiş özel LunaMultiplayer sürümü. Resmi LMP'den farklı olarak Agency senkronizasyonu ve uyumluluk iyileştirmeleri içerir."
             changelog = "v${LmpVersion}: MKAN paketi oluşturuldu."
             downloadUrl = (Resolve-PackageUrl $lmpZip.FileName)
             sha256 = $lmpZip.Sha256
