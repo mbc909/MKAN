@@ -1,7 +1,7 @@
 {
     "catalogVersion":  1,
     "name":  "MKAN — Kozmos Mod Deposu",
-    "updatedAt":  "2026-12-21T00:18:28Z",
+    "updatedAt":  "2026-12-21T00:33:23Z",
     "appVersion":  "1.0.0",
     "appDownloadUrl":  "https://github.com/mbc909/MKAN/releases/download/v1.0.0/MKAN.exe",
     "appReleaseNotes":  "İlk MKAN sürümü.",
@@ -11,14 +11,14 @@
                      "name":  "Kozmos Gezegen Paketi",
                      "author":  "Ezkin",
                      "category":  "Gezegen Paketi",
-                     "version":  "1.1.0",
+                     "version":  "1.1.1",
                      "kspVersion":  "1.12.5",
                      "summary":  "Hocasun, Muratta, Volkan, Pala, Kedi Yusuf, Yosof, Maximus ve uydularını ekleyen Kopernicus gezegen paketi.",
                      "description":  "Kopernicus ve Kozmos.dll tabanlı özel gezegen paketi: Hocasun (3D yıldız + halka), Muratta (uyduları Murados ve Murcuk), Volkan (lav okyanuslu + LavaHazardPlugin) ve uydusu Tod, Pala, Kedi Yusuf ve ikizi Yosof, Dogsimusmarine ile Maximus.",
-                     "changelog":  "v1.1.0: Pala, Kedi Yusuf, Dogsimusmarine, Hocasun (yeni Gunes + halka), Yosof ve Maximus eklendi.",
-                     "downloadUrl":  "https://github.com/mbc909/MKAN/releases/download/v1.1.0/kozmos-1.1.0.zip",
-                     "sha256":  "049a23b4999bbf7dd973e4d1c527558805415459423398b5c5d55726516468f7",
-                     "sizeBytes":  62124157,
+                     "changelog":  "v1.1.1: Tod ve Maximus sac/kas renkleri siyaha guncellendi.",
+                     "downloadUrl":  "https://github.com/mbc909/MKAN/releases/download/v1.1.1/kozmos-1.1.1.zip",
+                     "sha256":  "b3e88cdcb8fd96a93988aa3b5fbaeb0e6ba45cc9323901af5602ceb7caaf2bd4",
+                     "sizeBytes":  60992778,
                      "targetFolders":  [
                                            "GameData/Kozmos"
                                        ],
