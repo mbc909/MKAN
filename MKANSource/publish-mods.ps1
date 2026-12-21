@@ -422,11 +422,21 @@ if ($Publish) {
             if ($LASTEXITCODE -ne 0) { throw "git push başarısız." }
         }
 
-        & $gh release view $effectiveReleaseTag --repo "$GitHubOwner/$GitHubRepo" 2>$null | Out-Null
-        if ($LASTEXITCODE -eq 0) {
-            & $gh release upload $effectiveReleaseTag @builtReleaseAssets --repo "$GitHubOwner/$GitHubRepo" --clobber
+        $prevEap = $ErrorActionPreference
+        $ErrorActionPreference = "Continue"
+        & $gh release view $effectiveReleaseTag --repo "$GitHubOwner/$GitHubRepo" 2>&1 | Out-Null
+        $releaseExists = ($LASTEXITCODE -eq 0)
+        $ErrorActionPreference = $prevEap
+
+        $appExePath = Join-Path $OutputDir "MKAN.exe"
+        $releaseAssets = New-Object System.Collections.Generic.List[string]
+        foreach ($asset in $builtReleaseAssets) { $releaseAssets.Add($asset) }
+        if (Test-Path $appExePath) { $releaseAssets.Add($appExePath) }
+
+        if ($releaseExists) {
+            & $gh release upload $effectiveReleaseTag @releaseAssets --repo "$GitHubOwner/$GitHubRepo" --clobber
         } else {
-            & $gh release create $effectiveReleaseTag @builtReleaseAssets --repo "$GitHubOwner/$GitHubRepo" --title "MKAN $effectiveReleaseTag" --notes "Otomatik paketlenen mod güncellemesi ($effectiveReleaseTag)."
+            & $gh release create $effectiveReleaseTag @releaseAssets --repo "$GitHubOwner/$GitHubRepo" --title "MKAN $effectiveReleaseTag" --notes "Otomatik paketlenen mod güncellemesi ($effectiveReleaseTag)."
         }
         if ($LASTEXITCODE -ne 0) { throw "GitHub Release yükleme başarısız." }
 
